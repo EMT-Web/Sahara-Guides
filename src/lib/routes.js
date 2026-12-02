@@ -15,6 +15,7 @@ export const STATIC_PAGES = [
   { path: '/privacy-policy', title: 'Privacy policy', priority: 0.2, changefreq: 'yearly' },
   { path: '/cookie-policy', title: 'Cookie policy', priority: 0.2, changefreq: 'yearly' },
   { path: '/affiliate-disclosure', title: 'Affiliate and commercial disclosure', priority: 0.2, changefreq: 'yearly' },
+  { path: '/photo-credits', title: 'Photo credits', priority: 0.2, changefreq: 'monthly' },
 ]
 
-export const SITE_LAST_MODIFIED = '2026-11-22'
+export const SITE_LAST_MODIFIED = '2026-12-02'

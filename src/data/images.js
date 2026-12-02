@@ -1,15 +1,21 @@
 // Registry of the site's own photographs (public/images). Every image used in
 // a page or article should be listed here so width/height (for CLS-free
 // rendering), alt text and captions live in one place.
-// All photos: Sahara Guides photo library, taken on trips in southern Morocco.
+// Photos are from the Sahara Guides photo library (taken on trips in southern
+// Morocco) unless they carry a `license` object. Openly licensed photos from
+// Wikimedia Commons must keep their author, licence and source here: the
+// caption credit and the /photo-credits page are built from it.
 
-const img = (file, width, height, alt, caption) => ({
+const img = (file, width, height, alt, caption, license) => ({
   src: `/images/${file}.jpg`,
   width,
   height,
   alt,
   caption,
+  ...(license ? { license, credit: `${license.author} / Wikimedia Commons, ${license.name}` } : {}),
 })
+
+const CC_BY_SA_4 = { name: 'CC BY-SA 4.0', url: 'https://creativecommons.org/licenses/by-sa/4.0/' }
 
 export const images = {
   'camel-caravan-erg-chebbi': img('camel-caravan-erg-chebbi', 2000, 1500, 'A camel caravan crossing the orange dunes of Erg Chebbi under a clear blue sky', 'A caravan heading into Erg Chebbi, near Merzouga.'),
@@ -41,6 +47,12 @@ export const images = {
   'camel-at-sunset': img('camel-at-sunset', 1500, 2000, 'A single camel standing in the desert at sunset', 'Evening on the edge of the dunes.'),
   'camels-under-stars': img('camels-under-stars', 1500, 2000, 'Camels silhouetted at night beneath a star-filled sky', 'Night skies in the desert are exceptionally dark.'),
   'dune-ripples': img('dune-ripples', 2000, 1500, 'Wind ripples across a large sand dune in soft afternoon light', 'Wind-shaped ripples on a dune face.'),
+  'chefchaouen-blue-city-rif': img('chefchaouen-blue-city-rif', 1920, 1277, 'The blue-washed houses of Chefchaouen spread across a hillside beneath the Rif Mountains, with olive trees in the foreground', 'Chefchaouen and the Rif Mountains, seen from the hill of the Spanish Mosque.', {
+    ...CC_BY_SA_4,
+    author: 'Badr Rachadi',
+    source: 'https://commons.wikimedia.org/wiki/File:Chefchaouen-blue-city-during-thesunset.jpg',
+    changes: 'Resized and compressed.',
+  }),
   'desert-lake-panorama': img('desert-lake-panorama', 2000, 1500, 'Pools of water spreading between low dunes under a blue sky', 'Seasonal water among the dunes after heavy rain.'),
 }
 

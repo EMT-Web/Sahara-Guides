@@ -14,20 +14,9 @@ Everything below needs your accounts or approval. Nothing here has been done yet
 3. Deploy. Check the preview URL. Temporary `*.vercel.app` addresses send `Disallow: /` and a `noindex` header, so only saharaguides.com can be indexed.
 4. **Domain (needs your approval):** in Project → Settings → Domains, add `saharaguides.com` and `www.saharaguides.com`. Choose the apex (`saharaguides.com`) as primary and redirect `www` to it. Vercel shows the DNS records to add at your registrar. Only change DNS when you are ready to go live.
 
-## 3. Sanity (CMS)
+## 3. Content (GitHub)
 
-1. Create a project at https://www.sanity.io/manage (free plan). Dataset: `production`.
-2. In the project's API settings, add CORS origins `http://localhost:3333`, `https://saharaguides.sanity.studio` and `https://saharaguides.com`.
-3. Studio:
-   ```bash
-   cd studio
-   npm install
-   SANITY_STUDIO_PROJECT_ID=<id> npm run deploy
-   ```
-   The Studio is then at https://saharaguides.sanity.studio (rename `studioHost` in `studio/sanity.cli.js` if taken).
-4. Website: set `NEXT_PUBLIC_SANITY_PROJECT_ID` in Vercel and redeploy.
-5. Optional: move the launch guides into the CMS. Create an **Editor** API token, put it in `.env.local` as `SANITY_API_TOKEN`, and run `npm run import:sanity`. Imported articles then override the Markdown files.
-6. Recommended: add a Sanity webhook to a Vercel **Deploy Hook**, so publishing a redirect triggers a rebuild. (Articles update automatically within an hour.)
+There is no CMS. Guides are Markdown files in `content/articles/`. To publish, add or edit a file on GitHub (in the browser or locally) and commit to `main`: Vercel rebuilds the site. Set `publishedAt` in the future to schedule a guide. Run `npm run check:content` before committing.
 
 ## 4. Email (Resend)
 
@@ -61,6 +50,6 @@ Everything below needs your accounts or approval. Nothing here has been done yet
 - [ ] Confirm the legal entity and contact details to show in the privacy policy.
 - [ ] Decide whether Sahara Guides has any commercial relationship with a tour operator; if so, update `/affiliate-disclosure` and label relevant links.
 - [ ] Add real photographs for Marrakech and Fes (currently pattern placeholders), and register them in `src/data/images.js`.
-- [ ] Add named contributors (real people only) in Sanity → Authors, and update `/contributors`.
+- [ ] Add named contributors (real people only) in `src/lib/site.js`, and update `/contributors`.
 - [ ] Set social profile URLs if the accounts exist.
 - [ ] Final review of every guide by a Morocco-based editor.

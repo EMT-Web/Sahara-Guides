@@ -71,7 +71,7 @@ Tone: calm, expert, specific. Write like a well-informed friend who lives in Mor
 /rss.xml  /robots.txt  /llms.txt  /search-index.json
 ```
 
-Rules: one section per article; URLs never change after publishing (add a redirect in Sanity if they must); no thin pages, so destinations without a full guide live as overviews on the hub (`/destinations#slug`) until a full guide is ready.
+Rules: one section per article; URLs never change after publishing (add a redirect in `src/data/redirects.json` if they must); no thin pages, so destinations without a full guide live as overviews on the hub (`/destinations#slug`) until a full guide is ready.
 
 ---
 
@@ -85,17 +85,16 @@ Rules: one section per article; URLs never change after publishing (add a redire
 
 ---
 
-## 5. CMS decision: Sanity (standalone Studio) + Markdown
+## 5. CMS decision: Markdown in GitHub (no CMS)
 
-**Why Sanity:** hosted, no servers to maintain, excellent image pipeline and CDN, drafts and publishing, a free tier that covers this site, role-based access, and the team already knows it from their other sites. The Studio is a separate app in `/studio`, deployed to `saharaguides.sanity.studio`, so the public site ships no CMS code.
+The owner chose not to use a CMS (Sanity was removed in December 2026). Guides are Markdown files in `content/articles`, versioned and reviewed on GitHub.
 
 **How it works:**
-- Launch guides live as Markdown in `content/articles` (versioned, reviewable).
-- `npm run import:sanity` copies them into Sanity; a Sanity article with the same section and slug then **replaces** the file version automatically.
-- Editors write the body in Markdown inside the Studio (same syntax: `##` headings build the TOC; `> [!TIP]` callouts; pipe tables).
+- Add or edit a guide in `content/articles` and commit; Vercel rebuilds the site.
+- Body syntax: `##` headings build the TOC; `> [!TIP]` callouts; pipe tables.
 - **Scheduling:** set `publishedAt` in the future; pages revalidate hourly, so the article appears on its date.
-- **Redirects:** `Redirect` documents in the Studio, applied at the next deploy.
-- **Review workflow:** the Studio lists articles whose facts were last verified over six months ago.
+- **Redirects:** add them to `src/data/redirects.json`.
+- **Review:** `verifiedAt` in the frontmatter records when facts were last checked; `npm run check:content` runs the content QA.
 
 ---
 

@@ -8,15 +8,12 @@
     "start": "next start -p 5000",
     "lint": "next lint",
     "check:content": "node scripts/check-content.mjs",
-    "import:sanity": "node scripts/import-to-sanity.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs"
   },
   "engines": {
     "node": ">=18.17.0"
   },
   "dependencies": {
-    "@sanity/client": "^6.29.1",
-    "@sanity/image-url": "^1.2.0",
     "@vercel/analytics": "^1.6.1",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",

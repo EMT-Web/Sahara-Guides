@@ -2,7 +2,7 @@
 
 Independent Morocco travel guides: **https://saharaguides.com**
 
-Next.js 14 (App Router, JavaScript) · Tailwind CSS · Sanity CMS (standalone Studio) · Vercel.
+Next.js 14 (App Router, JavaScript) · Tailwind CSS · Markdown content in GitHub · Vercel.
 
 ## Quick start
 
@@ -18,14 +18,13 @@ npm run dev                  # http://localhost:5000
 | `npm run build && npm start` | Production build and server |
 | `npm run lint` | ESLint |
 | `npm run check:content` | Content QA: frontmatter, lengths, duplicates, images, internal links |
-| `npm run import:sanity` | Copy Markdown guides into Sanity (needs `SANITY_API_TOKEN`) |
 | `npm run indexnow` | Notify Bing/IndexNow of every URL in the live sitemap (after deploys) |
 
-The Sanity Studio lives in `studio/` (`cd studio && npm install && npm run dev`).
+To publish or edit a guide, add or change a Markdown file in `content/articles/` and push to GitHub. Vercel rebuilds the site automatically.
 
 ## Where things are
 
-- `content/articles/*.md`: launch guides (YAML frontmatter + Markdown body)
+- `content/articles/*.md`: all guides (YAML frontmatter + Markdown body)
 - `src/app`: routes. `[category]/[slug]` renders every article; `[category]` renders section hubs
 - `src/lib`: content loading (`content.js`), Markdown rendering (`markdown.js`), SEO and JSON-LD (`seo.js`), site config and navigation (`site.js`), sections (`taxonomy.js`)
 - `src/data`: photo registry, destinations (map + hub), route library (planner), things-to-do list, redirects

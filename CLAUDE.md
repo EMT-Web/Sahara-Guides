@@ -4,15 +4,15 @@ Guidance for working in this repository.
 
 ## What this is
 
-Sahara Guides (saharaguides.com) is an independent editorial Morocco travel site, not a tour-booking site. Next.js 14 App Router in **JavaScript/JSX**, Tailwind CSS, optional Sanity CMS, hosted on Vercel. No test suite: verify with `npm run build`, `npm run lint`, `npm run check:content`, and by loading pages.
+Sahara Guides (saharaguides.com) is an independent editorial Morocco travel site, not a tour-booking site. Next.js 14 App Router in **JavaScript/JSX**, Tailwind CSS, content as Markdown files in the repo (no CMS), hosted on Vercel. No test suite: verify with `npm run build`, `npm run lint`, `npm run check:content`, and by loading pages.
 
-Commands: `npm run dev` (port 5000), `npm run build`, `npm run lint`, `npm run check:content`, `npm run import:sanity`, `npm run indexnow`. Path alias `@/` → `src/`.
+Commands: `npm run dev` (port 5000), `npm run build`, `npm run lint`, `npm run check:content`, `npm run indexnow`. Path alias `@/` → `src/`.
 
 ## Content model
 
-- Articles come from **Markdown files** in `content/articles/` and, if `NEXT_PUBLIC_SANITY_PROJECT_ID` is set, from **Sanity** `article` documents. A Sanity doc with the same `category` + `slug` overrides the file (`src/lib/content.js`).
-- URL = `/<category>/<slug>`. Categories are defined once in `src/lib/taxonomy.js` (mirrored in `studio/schemas/article.js`, so keep both in sync).
-- Articles are hidden until `publishedAt` (this is the scheduling mechanism). Pages revalidate hourly.
+- Articles come only from **Markdown files** in `content/articles/` (`src/lib/content.js`). There is no CMS: Sanity was removed on 2026-12-02 by the owner's choice; publish by committing to GitHub. Don't reintroduce a CMS.
+- URL = `/<category>/<slug>`. Categories are defined once in `src/lib/taxonomy.js`.
+- Articles are hidden until `publishedAt` (this is the scheduling mechanism). Pages revalidate hourly, so a scheduled guide appears within an hour of its date. Redirects live in `src/data/redirects.json`.
 - Frontmatter fields: `title, seoTitle, category, slug, description (140–160 chars), standfirst, publishedAt, updatedAt, verifiedAt, heroImage (key from src/data/images.js), featured, editorsPick, tags, keyTakeaways[], quickFacts[{label,value}], faqs[{question,answer}], sources[{title,publisher,url}], related[urls]`.
 - Body Markdown: `##`/`###` only (the title is the H1; `##` headings build the TOC). Callouts: `> [!TIP]`, `[!NOTE]`, `[!WARNING]`, `[!IMPORTANT]`. Images: `![](image-key)` or `![alt](image-key "caption")` using keys from `src/data/images.js`. Tables are GFM.
 - Run `npm run check:content` after any content change.

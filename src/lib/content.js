@@ -2,17 +2,14 @@ import fs from 'node:fs'
 import path from 'node:path'
 import matter from 'gray-matter'
 import { cache } from 'react'
-import { client, ARTICLES_QUERY, sanityImageUrl } from '@/lib/sanity'
 import { getCategory } from '@/lib/taxonomy'
 import { EDITORIAL_TEAM } from '@/lib/site'
 import { images } from '@/data/images'
 import { readingTime, countWords } from '@/lib/markdown'
 
-// Articles come from two sources:
-//  1. Markdown files in /content/articles (the launch library, versioned in git)
-//  2. Sanity `article` documents (everyday publishing through the Studio)
-// A Sanity document with the same category + slug replaces the file version,
-// so a guide can be "moved" into the CMS just by importing it.
+// Articles are Markdown files in /content/articles, versioned in git (GitHub).
+// To publish or edit a guide, add or change a file there and push: Vercel
+// rebuilds the site. A future `publishedAt` keeps a guide hidden until that date.
 
 const CONTENT_DIR = path.join(process.cwd(), 'content', 'articles')
 
@@ -70,35 +67,8 @@ function loadLocal() {
     .filter((a) => a.publishedAt && a.publishedAt <= new Date().toISOString().slice(0, 10) && !a.draft)
 }
 
-async function loadSanity() {
-  if (!client) return []
-  try {
-    const docs = await client.fetch(ARTICLES_QUERY, {}, { next: { revalidate: 3600 } })
-    return (docs || []).map((d) => {
-      const dims = d.heroImage?.asset?.metadata?.dimensions
-      const heroImage = d.heroImage?.asset
-        ? {
-            src: sanityImageUrl(d.heroImage, 2000),
-            width: dims?.width || 2000,
-            height: dims?.height || 1333,
-            alt: d.heroImage.alt || '',
-            caption: d.heroImage.caption,
-            credit: d.heroImage.credit,
-          }
-        : null
-      return normalize({ ...d, heroImage }, 'sanity')
-    })
-  } catch (err) {
-    console.warn('[content] Sanity fetch failed, using local content only:', err.message)
-    return []
-  }
-}
-
 export const getAllArticles = cache(async () => {
-  const [local, remote] = await Promise.all([Promise.resolve(loadLocal()), loadSanity()])
-  const byKey = new Map()
-  for (const a of [...local, ...remote]) byKey.set(`${a.category}/${a.slug}`, a)
-  return [...byKey.values()].sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
+  return loadLocal().sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
 })
 
 export async function getArticle(category, slug) {

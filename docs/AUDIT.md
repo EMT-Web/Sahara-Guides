@@ -68,8 +68,8 @@ Recheck on Vercel: LCP should improve with CDN TTFB. Target < 2.5 s on real-user
 ## Known gaps before launch
 
 1. **Photography for Marrakech and Fes.** The library is strong on the south and the Sahara but has no city photographs, so these guides use a pattern placeholder. Add original photos.
-2. **Named contributors.** Guides are credited to the editorial team. Add real authors in Sanity when ready.
+2. **Named contributors.** Guides are credited to the editorial team. Add real authors in `src/lib/site.js` when ready.
 3. **Commercial disclosure.** Confirm whether Sahara Guides is connected to any tour company; if so, update `/affiliate-disclosure`.
-4. **Accounts and DNS** (see `SETUP.md`): Vercel, Sanity project, Resend, Search Console, Bing, GA4/Clarity. None are connected or verified yet.
+4. **Accounts and DNS** (see `SETUP.md`): Vercel, Resend, Search Console, Bing, GA4/Clarity. None are connected or verified yet.
 5. **Keyword volumes.** Semrush had no API units, so priorities are intent-based. Pull volumes from Search Console after 4–8 weeks of data.
 6. Validate the live URLs in Google's Rich Results Test and Schema.org validator after deployment (local URLs cannot be tested by those tools).

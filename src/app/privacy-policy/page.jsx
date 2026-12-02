@@ -28,7 +28,6 @@ export default function PrivacyPage() {
       <ul>
         <li><strong>Vercel</strong> hosts the website and provides cookieless analytics.</li>
         <li><strong>Resend</strong> delivers contact-form messages and stores newsletter subscriptions.</li>
-        <li><strong>Sanity</strong> hosts our content management system (it holds editorial content, not reader data).</li>
         <li><strong>Google</strong> and <strong>Microsoft</strong>, only if you accept analytics cookies.</li>
       </ul>
       <p>Some of these providers are based outside Morocco and the European Economic Area. They process data under their own data protection terms and recognised transfer safeguards.</p>

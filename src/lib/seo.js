@@ -130,6 +130,24 @@ export function articleSchema(a) {
   }
 }
 
+// TouristDestination for destination guides, built from src/data/destinations.js
+// so the coordinates and summary match what the map and hub pages show.
+export function destinationSchema(article, dest) {
+  if (!dest) return null
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TouristDestination',
+    '@id': `${absoluteUrl(article.url)}#destination`,
+    name: dest.name,
+    description: dest.summary,
+    url: absoluteUrl(article.url),
+    ...(dest.lat != null ? { geo: { '@type': 'GeoCoordinates', latitude: dest.lat, longitude: dest.lon } } : {}),
+    containedInPlace: { '@type': 'Country', name: 'Morocco' },
+    ...(article.hero ? { image: absoluteUrl(article.hero.src) } : {}),
+    subjectOf: { '@id': `${absoluteUrl(article.url)}#article` },
+  }
+}
+
 export function faqSchema(faqs) {
   if (!faqs?.length) return null
   return {

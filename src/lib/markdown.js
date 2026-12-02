@@ -61,7 +61,7 @@ export function renderMarkdown(markdown) {
       image(href, title, text) {
         const reg = images[href]
         if (reg) {
-          const caption = title || reg.caption
+          const caption = [title || reg.caption, reg.credit ? `Photo: ${reg.credit}` : ''].filter(Boolean).join(' ')
           return `<figure class="article-figure">${responsiveImg({ src: reg.src, alt: text && text !== href ? text : reg.alt, width: reg.width, height: reg.height })}${
             caption ? `<figcaption>${escapeHtml(caption)}</figcaption>` : ''
           }</figure>`

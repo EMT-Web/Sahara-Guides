@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 import { getAllArticles, getArticle, getRelated } from '@/lib/content'
 import { getCategory } from '@/lib/taxonomy'
 import { renderMarkdown } from '@/lib/markdown'
-import { buildMetadata, articleSchema, breadcrumbSchema, faqSchema, absoluteUrl } from '@/lib/seo'
+import { buildMetadata, articleSchema, breadcrumbSchema, faqSchema, destinationSchema, absoluteUrl } from '@/lib/seo'
+import { DESTINATIONS } from '@/data/destinations'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import JsonLd from '@/components/JsonLd'
 import ShareButtons from '@/components/ShareButtons'
@@ -51,7 +52,14 @@ export default async function ArticlePage({ params }) {
 
   return (
     <article>
-      <JsonLd data={[articleSchema(article), breadcrumbSchema(crumbs), faqSchema(article.faqs)]} />
+      <JsonLd
+        data={[
+          articleSchema(article),
+          breadcrumbSchema(crumbs),
+          faqSchema(article.faqs),
+          category.slug === 'destinations' ? destinationSchema(article, DESTINATIONS.find((d) => d.guide === article.url)) : null,
+        ]}
+      />
 
       <header className="container-site pt-8 sm:pt-12">
         <Breadcrumbs items={crumbs} />

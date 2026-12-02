@@ -52,7 +52,11 @@ export default function Header() {
                   {item.columns ? <Icon name="chevron" className="h-3.5 w-3.5 opacity-60" /> : null}
                 </Link>
                 {item.columns ? (
-                  <div className="mega absolute left-1/2 top-full z-50 -translate-x-1/2 pt-3">
+                  <div
+                    className={`mega absolute top-full z-50 pt-3 ${
+                      item.columns.length > 3 ? 'left-0' : 'left-1/2 -translate-x-1/2'
+                    }`}
+                  >
                     <div
                       className="flex gap-8 rounded-2xl bg-white p-6 shadow-[0_24px_60px_-20px_rgba(28,25,21,0.35)] ring-1 ring-sand-200"
                       onClick={() => setSuppressed(item.href)}

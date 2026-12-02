@@ -39,6 +39,23 @@ export const NAV = [
         links: [
           { label: 'Marrakech', href: '/destinations/marrakech' },
           { label: 'Fes', href: '/destinations/fes' },
+          { label: 'Chefchaouen', href: '/destinations/chefchaouen' },
+          { label: 'Essaouira', href: '/destinations/essaouira' },
+          { label: 'Rabat', href: '/destinations/rabat' },
+          { label: 'Casablanca', href: '/destinations/casablanca' },
+          { label: 'Tangier', href: '/destinations/tangier' },
+          { label: 'Agadir', href: '/destinations/agadir' },
+        ],
+      },
+      {
+        title: 'Mountains and the south',
+        links: [
+          { label: 'Merzouga', href: '/destinations/merzouga' },
+          { label: 'Ait Ben Haddou', href: '/destinations/ait-ben-haddou' },
+          { label: 'Dades Valley & Todra Gorge', href: '/destinations/dades-valley-todra-gorge' },
+          { label: 'Ouarzazate', href: '/destinations/ouarzazate' },
+          { label: 'Zagora & the Draa Valley', href: '/destinations/zagora-draa-valley' },
+          { label: 'Imlil & Toubkal', href: '/destinations/imlil-toubkal' },
           { label: 'All destinations', href: '/destinations' },
         ],
       },
@@ -70,6 +87,9 @@ export const NAV = [
         links: [
           { label: 'Best time to visit Morocco', href: '/travel-tips/best-time-to-visit-morocco' },
           { label: 'Is Morocco safe?', href: '/travel-tips/is-morocco-safe' },
+          { label: 'Entry requirements & visas', href: '/travel-tips/morocco-entry-requirements' },
+          { label: 'Money in Morocco', href: '/travel-tips/money-in-morocco' },
+          { label: 'What to wear', href: '/travel-tips/what-to-wear-in-morocco' },
           { label: 'All travel tips', href: '/travel-tips' },
         ],
       },
@@ -97,6 +117,7 @@ export const NAV = [
         title: 'By length',
         links: [
           { label: '7 days in Morocco', href: '/morocco-itineraries/7-days-in-morocco' },
+          { label: '10 days in Morocco', href: '/morocco-itineraries/10-days-in-morocco' },
           { label: 'All itineraries', href: '/morocco-itineraries' },
         ],
       },
@@ -115,21 +136,38 @@ export const NAV = [
         links: [
           { label: 'How to get to the Sahara', href: '/sahara-desert/how-to-get-to-the-sahara-desert' },
           { label: 'Erg Chebbi vs Erg Chigaga', href: '/sahara-desert/erg-chebbi-vs-erg-chigaga' },
+          { label: 'Desert camps explained', href: '/sahara-desert/desert-camps-explained' },
           { label: 'All Sahara guides', href: '/sahara-desert' },
+        ],
+      },
+      {
+        title: 'Desert destinations',
+        links: [
+          { label: 'Merzouga & Erg Chebbi', href: '/destinations/merzouga' },
+          { label: 'Zagora & Erg Chigaga', href: '/destinations/zagora-draa-valley' },
         ],
       },
     ],
   },
   { label: 'Things to Do', href: '/things-to-do' },
   {
-    label: 'Culture & Food',
+    label: 'Culture & History',
     href: '/culture-food',
     columns: [
       {
-        title: 'Read',
+        title: 'Culture & food',
         links: [
           { label: 'Moroccan food guide', href: '/culture-food/moroccan-food-guide' },
+          { label: 'Amazigh (Berber) culture', href: '/culture-food/amazigh-culture' },
           { label: 'All culture & food', href: '/culture-food' },
+        ],
+      },
+      {
+        title: 'History & heritage',
+        links: [
+          { label: 'A short history of Morocco', href: '/history-heritage/history-of-morocco' },
+          { label: 'UNESCO World Heritage Sites', href: '/history-heritage/unesco-world-heritage-sites-morocco' },
+          { label: 'All history & heritage', href: '/history-heritage' },
         ],
       },
     ],
@@ -147,6 +185,7 @@ export const FOOTER_GROUPS = [
       { label: 'Morocco itineraries', href: '/morocco-itineraries' },
       { label: 'Things to do', href: '/things-to-do' },
       { label: 'Culture & food', href: '/culture-food' },
+      { label: 'History & heritage', href: '/history-heritage' },
     ],
   },
   {
@@ -176,6 +215,7 @@ export const FOOTER_GROUPS = [
       { label: 'Privacy policy', href: '/privacy-policy' },
       { label: 'Cookie policy', href: '/cookie-policy' },
       { label: 'Affiliate & commercial disclosure', href: '/affiliate-disclosure' },
+      { label: 'Photo credits', href: '/photo-credits' },
       { label: 'RSS feed', href: '/rss.xml' },
     ],
   },

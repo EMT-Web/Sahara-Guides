@@ -69,6 +69,17 @@ export const CATEGORIES = [
     image: 'tea-at-camp',
   },
   {
+    slug: 'history-heritage',
+    name: 'History & Heritage',
+    eyebrow: 'History',
+    title: 'Moroccan history and heritage',
+    description:
+      'Morocco’s history explained for travellers: Amazigh roots, Roman Volubilis, the ruling dynasties, the imperial cities and the UNESCO sites you can visit today.',
+    intro:
+      'Almost everything you will see in Morocco, from a Roman mosaic to a Saadian tomb or a kasbah of packed earth, makes more sense with a little history. These guides give the context, and point you to the places where it survives.',
+    image: 'kasbah-towers',
+  },
+  {
     slug: 'things-to-do',
     name: 'Things to Do',
     eyebrow: 'Experiences',
